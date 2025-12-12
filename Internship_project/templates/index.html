@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Audio Translator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>English ↔ Hindi Real-Time Translator</h1>
+        </header>
+
+        <main>
+            <div class="control-panel">
+                <div class="input-group">
+                    <label>File Upload:</label>
+                    <input type="file" id="audioInput" accept="audio/*">
+                    <button id="startBtn" disabled>Start File Translation</button>
+                </div>
+                
+                <div class="divider">OR</div>
+
+                <div class="input-group">
+                    <label>Voice Input:</label>
+                    <button id="recordBtn" class="record-btn">🎤 Hold to Speak</button>
+                </div>
+
+                <div id="status">Ready</div>
+                <div id="loadingSpinner" class="spinner hidden"></div>
+            </div>
+
+            <div class="media-area">
+                <div class="player-box">
+                    <h3>Original Audio</h3>
+                    <audio id="originalPlayer" controls></audio>
+                </div>
+                
+                <div class="player-box">
+                    <h3>Translated Audio (Live)</h3>
+                    <!-- We use Web Audio API now, so no audio element needed for playback -->
+                    <div id="audioStatus" style="padding: 10px; color: #555;">Waiting for translation...</div>
+                </div>
+            </div>
+
+            <div class="subtitle-container">
+                <h3>Live Subtitles</h3>
+                <div id="subtitleBox" class="subtitle-box">
+                    <div class="placeholder">Subtitles will appear here...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
